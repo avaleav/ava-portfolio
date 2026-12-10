@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>You Be the Judge | Ringside</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+:root {
+    --background: #101010;
+    --panel: #1c1c1c;
+    --red: #e15b54;
+    --blue: #79a9ed;
+    --white: #f7f4ef;
+    --muted: #b5b5b5;
+    --border: #383838;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--white);
+    font-family: 'Inter', Arial, sans-serif;
+    line-height: 1.7;
+}
+
+button, select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+nav {
+    border-bottom: 1px solid var(--border);
+    padding: 20px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: 4px;
+}
+
+.nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.nav-links a:hover {
+    color: white;
+}
+
+main {
+    max-width: 1050px;
+    width: 90%;
+    margin: auto;
+    padding: 55px 0;
+}
+
+.eyebrow {
+    color: var(--red);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+h1, h2, h3 {
+    font-family: 'Barlow Condensed', Arial, sans-serif;
+    line-height: 1;
+}
+
+h1 {
+    font-size: clamp(55px, 10vw, 105px);
+    margin: 15px 0;
+    text-transform: uppercase;
+}
+
+h1 span {
+    color: var(--red);
+}
+
+.introduction {
+    max-width: 680px;
+    color: var(--muted);
+    font-size: 15px;
+}
+
+.panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 35px;
+    margin-top: 35px;
+}
+
+.panel h2 {
+    font-size: 38px;
+    margin: 5px 0 20px;
+}
+
+.rules {
+    color: var(--muted);
+    font-size: 14px;
+    padding-left: 20px;
+}
+
+.rules li {
+    margin-bottom: 10px;
+}
+
+.primary-button {
+    background: #b82b27;
+    border: 1px solid #b82b27;
+    color: white;
+    padding: 15px 30px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-top: 20px;
+    transition: background 0.2s;
+}
+
+.primary-button:hover {
+    background: #96221f;
+}
+
+.primary-button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.secondary-button {
+    background: transparent;
+    border: 1px solid #777;
+    color: white;
+    padding: 12px 22px;
+    font-size: 12px;
+    margin-top: 15px;
+}
+
+.secondary-button:hover {
+    background: #353535;
+}
+
+.game-status {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 35px;
+}
+
+.status-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 20px 10px;
+    text-align: center;
+}
+
+.status-card span {
+    display: block;
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.status-card strong {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 38px;
+}
+
+.progress-track {
+    height: 5px;
+    background: #333;
+    margin: 20px 0;
+}
+
+.progress-fill {
+    background: var(--red);
+    width: 0%;
+    height: 100%;
+    transition: width 0.3s;
+}
+
+.fighters {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin: 25px 0;
+}
+
+.fighter {
+    padding: 25px;
+    background: #151515;
+    border: 1px solid var(--border);
+}
+
+.red-fighter {
+    border-top: 4px solid var(--red);
+}
+
+.blue-fighter {
+    border-top: 4px solid var(--blue);
+}
+
+.fighter h3 {
+    font-size: 34px;
+    margin: 10px 0;
+}
+
+.red-text {
+    color: var(--red);
+}
+
+.blue-text {
+    color: var(--blue);
+}
+
+.fighter p {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.stat {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    border-top: 1px solid var(--border);
+    padding: 12px 0;
+    font-size: 12px;
+}
+
+.stat strong {
+    color: white;
+}
+
+.round-description {
+    background: #242424;
+    padding: 22px;
+    border-left: 3px solid #999;
+    font-size: 14px;
+    color: #ddd;
+}
+
+.score-selection {
+    margin-top: 30px;
+}
+
+.score-selection h3 {
+    font-size: 28px;
+}
+
+.score-options {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.score-option {
+    padding: 18px 10px;
+    background: #141414;
+    color: white;
+    border: 1px solid #555;
+    transition: border-color 0.2s, background 0.2s;
+}
+
+.score-option:hover {
+    border-color: white;
+}
+
+.score-option.selected {
+    border: 2px solid var(--red);
+    background: #382020;
+}
+
+.score-option strong {
+    display: block;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 30px;
+}
+
+.score-option small {
+    display: block;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.score-option:disabled {
+    cursor: default;
+}
+
+.feedback {
+    padding: 25px;
+    margin-top: 25px;
+    background: #252525;
+    border-left: 4px solid var(--blue);
+}
+
+.feedback h3 {
+    font-size: 30px;
+    margin: 0 0 15px;
+}
+
+.feedback p {
+    color: #ddd;
+    font-size: 14px;
+}
+
+.correct-feedback {
+    border-color: #75b68a;
+}
+
+.incorrect-feedback {
+    border-color: var(--red);
+}
+
+.results {
+    text-align: center;
+}
+
+.final-score {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(80px, 15vw, 140px);
+    line-height: 1;
+    color: var(--red);
+    margin: 20px 0;
+}
+
+.result-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    text-transform: uppercase;
+    font-size: 42px;
+}
+
+.scorecard {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 35px;
+    font-size: 14px;
+}
+
+.scorecard th,
+.scorecard td {
+    padding: 15px 8px;
+    border-bottom: 1px solid var(--border);
+}
+
+.scorecard th {
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.scorecard-wrapper {
+    overflow-x: auto;
+}
+
+.disclaimer {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 35px;
+}
+
+footer {
+    border-top: 1px solid var(--border);
+    padding: 30px 20px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 1.5px;
+}
+
+@media (max-width: 650px) {
+
+    .fighters {
+        grid-template-columns: 1fr;
+    }
+
+    .panel {
+        padding: 20px;
+    }
+
+    .score-options {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .status-card strong {
+        font-size: 30px;
+    }
+
+    .status-card span {
+        font-size: 8px;
+    }
+
+    .scorecard {
+        font-size: 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+    <a href="mma.html" class="logo">RINGSIDE.</a>
+
+    <div class="nav-links">
+        <a href="mma.html">Back to MMA</a>
+        <a href="index.html">Portfolio</a>
+        <a href="resume.html">Résumé</a>
+    </div>
+</nav>
+
+<main>
+
+    <p class="eyebrow">
+        RINGSIDE PRESENTS / THE JUDGING EXPERIENCE
+    </p>
+
+    <h1>YOU BE THE <span>JUDGE.</span></h1>
+
+    <p class="introduction">
+        Step inside the world of mixed martial arts judging.
+        Evaluate fictional rounds, complete your scorecards,
+        and discover how closely your decisions align with
+        the principles of professional MMA scoring.
+    </p>
+
+    <!-- Starting Screen -->
+
+    <section id="startScreen" class="panel">
+
+        <p class="eyebrow">YOUR ASSIGNMENT</p>
+        <h2>Welcome to fight night.</h2>
+
+        <p>
+            You are responsible for evaluating six fictional
+            MMA rounds. Every decision matters.
+        </p>
+
+        <ul class="rules">
+            <li>Evaluate the entire round.</li>
+            <li>Consider effective striking and grappling first.</li>
+            <li>Consider the impact of actions, not simply statistics.</li>
+            <li>A close round is usually scored 10–9.</li>
+            <li>A round won by a large margin may be scored 10–8.</li>
+            <li>Rare even rounds may be scored 10–10.</li>
+        </ul>
+
+        <button id="startButton" class="primary-button">
+            Begin fight night
+        </button>
+
+    </section>
+
+    <!-- Interactive Game -->
+
+    <section id="gameScreen" hidden>
+
+        <div class="game-status">
+
+            <div class="status-card">
+                <span>ROUND</span>
+                <strong id="roundCounter">1 / 6</strong>
+            </div>
+
+            <div class="status-card">
+                <span>ACCURACY</span>
+                <strong id="accuracy">—</strong>
+            </div>
+
+            <div class="status-card">
+                <span>POINTS</span>
+                <strong id="points">0</strong>
+            </div>
+
+        </div>
+
+        <div class="progress-track">
+            <div id="progressFill" class="progress-fill"></div>
+        </div>
+
+        <div class="panel">
+
+            <p class="eyebrow" id="scenarioLabel">
+                ROUND 01
+            </p>
+
+            <h2 id="roundTitle"></h2>
+
+            <div class="fighters">
+
+                <div class="fighter red-fighter">
+
+                    <p class="eyebrow red-text">RED CORNER</p>
+
+                    <h3 id="redName"></h3>
+
+                    <p id="redDescription"></p>
+
+                    <div class="stat">
+                        <span>Significant strikes</span>
+                        <strong id="redStrikes"></strong>
+                    </div>
+
+                    <div class="stat">
+                        <span>Takedowns</span>
+                        <strong id="redTakedowns"></strong>
+                    </div>
+
+                    <div class="stat">
+                        <span>Control time</span>
+                        <strong id="redControl"></strong>
+                    </div>
+
+                </div>
+
+                <div class="fighter blue-fighter">
+
+                    <p class="eyebrow blue-text">BLUE CORNER</p>
+
+                    <h3 id="blueName"></h3>
+
+                    <p id="blueDescription"></p>
+
+                    <div class="stat">
+                        <span>Significant strikes</span>
+                        <strong id="blueStrikes"></strong>
+                    </div>
+
+                    <div class="stat">
+                        <span>Takedowns</span>
+                        <strong id="blueTakedowns"></strong>
+                    </div>
+
+                    <div class="stat">
+                        <span>Control time</span>
+                        <strong id="blueControl"></strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="round-description">
+                <strong>What happened in the round?</strong>
+                <p id="roundDescription"></p>
+            </div>
+
+            <div class="score-selection">
+
+                <h3>Submit your scorecard.</h3>
+
+                <p style="color: #b5b5b5; font-size: 12px;">
+                    Red corner score is listed first.
+                </p>
+
+                <div id="scoreOptions" class="score-options">
+
+                    <button class="score-option" data-score="10-9">
+                        <strong>10 – 9</strong>
+                        <small>RED WINS</small>
+                    </button>
+
+                    <button class="score-option" data-score="9-10">
+                        <strong>9 – 10</strong>
+                        <small>BLUE WINS</small>
+                    </button>
+
+                    <button class="score-option" data-score="10-8">
+                        <strong>10 – 8</strong>
+                        <small>RED WINS BY LARGE MARGIN</small>
+                    </button>
+
+                    <button class="score-option" data-score="8-10">
+                        <strong>8 – 10</strong>
+                        <small>BLUE WINS BY LARGE MARGIN</small>
+                    </button>
+
+                    <button class="score-option" data-score="10-10">
+                        <strong>10 – 10</strong>
+                        <small>EVEN ROUND</small>
+                    </button>
+
+                </div>
+
+                <button id="submitButton"
+                        class="primary-button" disabled>
+                    Confirm scorecard
+                </button>
+
+            </div>
+
+            <div id="feedback" class="feedback"
+                 aria-live="polite" hidden>
+
+                <h3 id="feedbackTitle"></h3>
+
+                <p id="feedbackScore"></p>
+
+                <p id="feedbackExplanation"></p>
+
+                <button id="nextButton" class="primary-button">
+                    Next round
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Results Screen -->
+
+    <section id="resultsScreen" class="panel results" hidden>
+
+        <p class="eyebrow">THE FINAL DECISION</p>
+
+        <div id="finalScore" class="final-score"></div>
+
+        <div id="resultTitle" class="result-title"></div>
+
+        <p id="resultMessage"></p>
+
+        <div class="scorecard-wrapper">
+
+            <table class="scorecard">
+
+                <thead>
+                    <tr>
+                        <th>ROUND</th>
+                        <th>YOUR SCORE</th>
+                        <th>SUGGESTED SCORE</th>
+                        <th>RESULT</th>
+                    </tr>
+                </thead>
+
+                <tbody id="scorecardBody"></tbody>
+
+            </table>
+
+        </div>
+
+        <button id="replayButton" class="primary-button">
+            Judge again
+        </button>
+
+        <br>
+
+        <a href="mma.html" class="secondary-button"
+           style="display: inline-block;">
+            Return to Ringside
+        </a>
+
+    </section>
+
+    <p class="disclaimer">
+        An educational simulation created by Ava Leavitt
+        in collaboration with AI. All fighters and scenarios
+        are fictional. Suggested scores are illustrative,
+        not official judging decisions. This project is not
+        affiliated with the UFC or Utah Athletic Commission.
+        <a href="https://www.abcboxing.com/unified-rules/"
+           target="_blank" rel="noopener noreferrer"
+           style="text-decoration: underline;">
+            Official MMA rules.
+        </a>
+    </p>
+
+</main>
+
+<footer>
+    RINGSIDE · DESIGNED BY AVA LEAVITT · 2026
+</footer>
+
+<script>
+
+/* FICTIONAL FIGHT SCENARIOS */
+
+const rounds = [
+
+    {
+        title: "Quality over quantity",
+        red: "Mason Cole",
+        blue: "Daniel Cruz",
+
+        redDescription: "High-volume striker",
+        blueDescription: "Technical counterstriker",
+
+        redStrikes: 32,
+        blueStrikes: 19,
+
+        redTakedowns: 0,
+        blueTakedowns: 0,
+
+        redControl: "0:15",
+        blueControl: "0:10",
+
+        description:
+            "Red lands more strikes, but most have little effect. Blue lands fewer strikes with noticeably greater impact and briefly stuns Red. Red remains competitive throughout the round.",
+
+        correct: "9-10",
+
+        explanation:
+            "The number of strikes alone does not determine the winner. Blue's more effective offense earns a 10–9 round. Red remained competitive, so a larger margin is not warranted."
+    },
+
+    {
+        title: "Control versus effectiveness",
+        red: "Ethan Brooks",
+        blue: "Lucas Reed",
+
+        redDescription: "Wrestling specialist",
+        blueDescription: "Submission specialist",
+
+        redStrikes: 12,
+        blueStrikes: 15,
+
+        redTakedowns: 3,
+        blueTakedowns: 0,
+
+        redControl: "3:10",
+        blueControl: "0:40",
+
+        description:
+            "Red spends much of the round maintaining top position but generates little meaningful offense. Blue creates two serious submission threats and has the greater overall offensive impact.",
+
+        correct: "9-10",
+
+        explanation:
+            "Control time does not automatically win a round. Blue's effective submission attempts and greater offensive impact support a 10–9 score."
+    },
+
+    {
+        title: "A dominant performance",
+        red: "Noah Hayes",
+        blue: "Adrian Silva",
+
+        redDescription: "Pressure fighter",
+        blueDescription: "Defensive specialist",
+
+        redStrikes: 38,
+        blueStrikes: 6,
+
+        redTakedowns: 2,
+        blueTakedowns: 0,
+
+        redControl: "2:40",
+        blueControl: "0:05",
+
+        description:
+            "Red produces substantial offensive impact throughout the round, repeatedly threatens a finish, and maintains dominant positions. Blue generates almost no meaningful offense but survives until the bell.",
+
+        correct: "10-8",
+
+        explanation:
+            "Red wins by a large margin of effectiveness. The substantial impact and sustained dominance support a 10–8 score."
+    },
+
+    {
+        title: "The narrow margin",
+        red: "Oliver Grant",
+        blue: "Mateo Diaz",
+
+        redDescription: "Balanced mixed martial artist",
+        blueDescription: "Technical striker",
+
+        redStrikes: 23,
+        blueStrikes: 25,
+
+        redTakedowns: 1,
+        blueTakedowns: 0,
+
+        redControl: "0:55",
+        blueControl: "0:20",
+
+        description:
+            "Both fighters remain competitive. Blue lands slightly more strikes, but Red's offense produces a small, identifiable advantage in effectiveness over the course of the round.",
+
+        correct: "10-9",
+
+        explanation:
+            "Even a narrow advantage in effective offense can decide a round. Red earns a 10–9 score because the advantage is identifiable but not large."
+    },
+
+    {
+        title: "The blue corner takes over",
+        red: "Jack Miller",
+        blue: "Sebastian Ortiz",
+
+        redDescription: "Aggressive striker",
+        blueDescription: "Experienced grappler",
+
+        redStrikes: 8,
+        blueStrikes: 30,
+
+        redTakedowns: 0,
+        blueTakedowns: 3,
+
+        redControl: "0:10",
+        blueControl: "3:20",
+
+        description:
+            "Blue produces substantial effective offense and repeatedly threatens to end the fight. Red spends nearly the entire round reacting defensively and produces very little meaningful offense.",
+
+        correct: "8-10",
+
+        explanation:
+            "Blue's substantial impact and overwhelming advantage justify a 10–8 round. Remember that the red corner's score appears first on this scorecard."
+    },
+
+    {
+        title: "The final round",
+        red: "Cameron Ellis",
+        blue: "Julian Torres",
+
+        redDescription: "Versatile competitor",
+        blueDescription: "Versatile competitor",
+
+        redStrikes: 21,
+        blueStrikes: 21,
+
+        redTakedowns: 1,
+        blueTakedowns: 1,
+
+        redControl: "0:45",
+        blueControl: "0:45",
+
+        description:
+            "After evaluating the entire round, neither fighter has an identifiable advantage in effective offense. Their effective aggression and fighting-area control are also indistinguishable. Neither fighter committed a foul.",
+
+        correct: "10-10",
+
+        explanation:
+            "An even round is rare, but it is possible. In this deliberately constructed scenario, no scoring criterion separates the fighters, so 10–10 is appropriate."
+    }
+];
+
+
+/* GAME STATE */
+
+let gameRounds = [];
+let currentRound = 0;
+let selectedScore = null;
+let correctAnswers = 0;
+let submitted = false;
+let history = [];
+
+
+/* ELEMENTS */
+
+const startScreen = document.getElementById("startScreen");
+const gameScreen = document.getElementById("gameScreen");
+const resultsScreen = document.getElementById("resultsScreen");
+
+const submitButton = document.getElementById("submitButton");
+const nextButton = document.getElementById("nextButton");
+
+const scoreButtons = document.querySelectorAll(".score-option");
+
+
+/* RANDOMIZE ROUND ORDER */
+
+function shuffleRounds() {
+
+    const copy = [...rounds];
+
+    for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+
+    return copy;
+}
+
+
+/* START GAME */
+
+function startGame() {
+
+    gameRounds = shuffleRounds();
+
+    currentRound = 0;
+    correctAnswers = 0;
+    selectedScore = null;
+    submitted = false;
+    history = [];
+
+    startScreen.hidden = true;
+    resultsScreen.hidden = true;
+    gameScreen.hidden = false;
+
+    displayRound();
+
+    gameScreen.scrollIntoView({
+        block: "start"
+    });
+}
+
+
+/* DISPLAY ROUND */
+
+function displayRound() {
+
+    const round = gameRounds[currentRound];
+
+    selectedScore = null;
+    submitted = false;
+
+    document.getElementById("roundCounter").textContent =
+        `${currentRound + 1} / ${gameRounds.length}`;
+
+    document.getElementById("scenarioLabel").textContent =
+        `ROUND ${String(currentRound + 1).padStart(2, "0")}`;
+
+    document.getElementById("roundTitle").textContent =
+        round.title;
+
+    document.getElementById("redName").textContent =
+        round.red;
+
+    document.getElementById("blueName").textContent =
+        round.blue;
+
+    document.getElementById("redDescription").textContent =
+        round.redDescription;
+
+    document.getElementById("blueDescription").textContent =
+        round.blueDescription;
+
+    document.getElementById("redStrikes").textContent =
+        round.redStrikes;
+
+    document.getElementById("blueStrikes").textContent =
+        round.blueStrikes;
+
+    document.getElementById("redTakedowns").textContent =
+        round.redTakedowns;
+
+    document.getElementById("blueTakedowns").textContent =
+        round.blueTakedowns;
+
+    document.getElementById("redControl").textContent =
+        round.redControl;
+
+    document.getElementById("blueControl").textContent =
+        round.blueControl;
+
+    document.getElementById("roundDescription").textContent =
+        round.description;
+
+    scoreButtons.forEach(button => {
+
+        button.classList.remove("selected");
+
+        button.disabled = false;
+
+        button.setAttribute("aria-pressed", "false");
+
+    });
+
+    submitButton.disabled = true;
+    submitButton.hidden = false;
+
+    document.getElementById("feedback").hidden = true;
+
+    updateStatus();
+}
+
+
+/* SCORE SELECTION */
+
+scoreButtons.forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        if (submitted) return;
+
+        scoreButtons.forEach(otherButton => {
+
+            otherButton.classList.remove("selected");
+
+            otherButton.setAttribute("aria-pressed", "false");
+
+        });
+
+        button.classList.add("selected");
+
+        button.setAttribute("aria-pressed", "true");
+
+        selectedScore = button.dataset.score;
+
+        submitButton.disabled = false;
+
+    });
+
+});
+
+
+/* SUBMIT SCORECARD */
+
+function submitScore() {
+
+    if (!selectedScore || submitted) return;
+
+    submitted = true;
+
+    const round = gameRounds[currentRound];
+
+    const correct = selectedScore === round.correct;
+
+    if (correct) {
+        correctAnswers++;
+    }
+
+    history.push({
+        round: currentRound + 1,
+        selected: selectedScore,
+        expected: round.correct,
+        correct: correct
+    });
+
+    scoreButtons.forEach(button => {
+        button.disabled = true;
+    });
+
+    submitButton.hidden = true;
+
+    const feedback = document.getElementById("feedback");
+
+    feedback.hidden = false;
+
+    feedback.className = correct
+        ? "feedback correct-feedback"
+        : "feedback incorrect-feedback";
+
+    document.getElementById("feedbackTitle").textContent =
+        correct
+        ? "Excellent judging!"
+        : "Review the round.";
+
+    document.getElementById("feedbackScore").textContent =
+        `Your score: ${selectedScore} | Suggested score: ${round.correct}`;
+
+    document.getElementById("feedbackExplanation").textContent =
+        round.explanation;
+
+    nextButton.textContent =
+        currentRound === gameRounds.length - 1
+        ? "View final scorecard"
+        : "Next round";
+
+    updateStatus();
+
+    feedback.scrollIntoView({
+        block: "nearest"
+    });
+}
+
+
+/* UPDATE SCORE AND PROGRESS */
+
+function updateStatus() {
+
+    document.getElementById("points").textContent =
+        correctAnswers * 100;
+
+    const answered = history.length;
+
+    document.getElementById("accuracy").textContent =
+        answered === 0
+        ? "—"
+        : Math.round(correctAnswers / answered * 100) + "%";
+
+    document.getElementById("progressFill").style.width =
+        (answered / gameRounds.length * 100) + "%";
+}
+
+
+/* MOVE TO NEXT ROUND */
+
+function nextRound() {
+
+    if (!submitted) return;
+
+    currentRound++;
+
+    if (currentRound >= gameRounds.length) {
+
+        showResults();
+
+    } else {
+
+        displayRound();
+
+        gameScreen.scrollIntoView({
+            block: "start"
+        });
+
+    }
+}
+
+
+/* FINAL RESULTS */
+
+function showResults() {
+
+    gameScreen.hidden = true;
+    resultsScreen.hidden = false;
+
+    const percentage = Math.round(
+        correctAnswers / gameRounds.length * 100
+    );
+
+    document.getElementById("finalScore").textContent =
+        percentage + "%";
+
+    let title;
+    let message;
+
+    if (percentage === 100) {
+
+        title = "Ringside Expert";
+
+        message =
+            "A perfect scorecard! You correctly identified the suggested result in every fictional round.";
+
+    } else if (percentage >= 80) {
+
+        title = "Scorecard Specialist";
+
+        message =
+            "Excellent work. You demonstrated a strong understanding of MMA scoring principles.";
+
+    } else if (percentage >= 50) {
+
+        title = "Developing Judge";
+
+        message =
+            "You're developing a good understanding of the sport. Review the explanations and try another fight night.";
+
+    } else {
+
+        title = "Ringside Rookie";
+
+        message =
+            "Every expert starts somewhere. Focus on offensive effectiveness rather than raw statistics and try again.";
+
+    }
+
+    document.getElementById("resultTitle").textContent =
+        title;
+
+    document.getElementById("resultMessage").textContent =
+        message;
+
+    const scorecardBody =
+        document.getElementById("scorecardBody");
+
+    scorecardBody.innerHTML = "";
+
+    history.forEach(result => {
+
+        const row = document.createElement("tr");
+
+        [
+            result.round,
+            result.selected,
+            result.expected,
+            result.correct ? "Correct" : "Review"
+        ].forEach(value => {
+
+            const cell = document.createElement("td");
+
+            cell.textContent = value;
+
+            row.appendChild(cell);
+
+        });
+
+        scorecardBody.appendChild(row);
+
+    });
+
+    resultsScreen.scrollIntoView({
+        block: "start"
+    });
+}
+
+
+/* BUTTON CONTROLS */
+
+document.getElementById("startButton")
+    .addEventListener("click", startGame);
+
+document.getElementById("replayButton")
+    .addEventListener("click", startGame);
+
+submitButton.addEventListener("click", submitScore);
+
+nextButton.addEventListener("click", nextRound);
+
+</script>
+
+</body>
+</html>
